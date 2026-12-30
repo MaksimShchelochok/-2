@@ -1,0 +1,223 @@
+:root {
+  --ink: #39231c;
+  --accent: #813919;
+  --paper: #fffaf4;
+  --line: #ddc9b8;
+  --panel: #f3ebe2;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.5 -apple-system, "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1 }
+.wrap { width: min(91%, 1240px); margin: auto }
+a { color: var(--accent); text-decoration: none }
+a:hover { text-decoration: underline; text-underline-offset: 4px }
+button, input, textarea { font: inherit; color: inherit }
+button, summary { cursor: pointer; list-style: none }
+button { border: 0; background: none; padding: 0 }
+:focus-visible { outline: 3px solid #ce7c38; outline-offset: 3px }
+img { display: block; max-width: 100% }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+h1, h2 { font-family: Georgia, serif; letter-spacing: -.04em; line-height: 1.14 }
+h1, .story h2 { margin: 0 0 26px; font-size: clamp(1.9rem, 3vw, 2.7rem) }
+h2 { font-size: 1.6rem; margin: 30px 0 16px }
+p { margin: 0 0 18px; color: #523b2e }
+small { color: #705b50; font-size: .9rem; display: block; font-weight: 400 }
+.row, .top, nav, .account, .brand, .line, .item, .section-title, .controls, .dots {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.row { flex-wrap: wrap; margin: 22px 0 }
+.btn, .outline {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-align: center;
+  background: var(--accent);
+  color: white;
+}
+.btn:hover { background: #682b12; text-decoration: none }
+.outline { background: #fff2df; color: var(--ink); padding: 9px 18px; max-width: 155px; overflow-wrap: anywhere }
+.outline:hover { background: #ffdfb6; text-decoration: none }
+
+/* Шапка и подвал */
+header, footer { background: var(--ink); color: #fff7ec }
+header { margin-bottom: 30px }
+.top { min-height: 84px; justify-content: space-between; padding: 14px 0 }
+.brand { color: inherit; font: bold 1.4rem/1 Georgia, serif; max-width: 192px; letter-spacing: -.04em; gap: 7px }
+.brand img { width: 42px }
+.brand:hover, nav a:hover, .item:hover { text-decoration: none }
+nav { gap: clamp(16px, 2.2vw, 38px); font-weight: 500 }
+nav a, .bag, footer a, footer p { color: inherit }
+nav a:hover, nav [aria-current], .bag:hover { color: #ffd8a8 }
+nav [aria-current] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px }
+.bag { display: flex; padding: 6px }
+details { position: relative; z-index: 3 }
+summary::-webkit-details-marker { display: none }
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 210px;
+  padding: 10px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px #39241424;
+}
+.dropdown a, .dropdown button { display: block; width: 100%; padding: 10px; text-align: left; color: var(--ink); border-radius: 8px }
+.dropdown a:hover, .dropdown button:hover { background: var(--panel); text-decoration: none }
+footer { margin-top: 68px; padding: 40px 0 }
+.bottom { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 28px }
+.bottom p { margin: 10px 0 0; font-size: .94rem }
+.bottom > div:last-child a { display: block; margin-bottom: 7px }
+
+/* Слайд-шоу */
+.hero { position: relative; border-radius: 24px; overflow: hidden; background: #edc3a2 }
+.slide { position: relative; aspect-ratio: 2.95; min-height: 350px; display: flex; align-items: center; animation: appear .35s ease-out }
+.slide[hidden] { display: none }
+@keyframes appear { from { opacity: .6 } to { opacity: 1 } }
+.banner { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: 66% center }
+.copy { position: relative; width: 53%; padding: 18px 0 60px 6% }
+.eyebrow { font-weight: 650; font-size: clamp(.85rem, 1.15vw, 1rem); letter-spacing: .075em; text-transform: uppercase }
+.copy h2 { font-size: clamp(2.4rem, 5.25vw, 4.9rem); margin: 8px 0 12px; line-height: 1.04 }
+.copy p { max-width: 23em; font-size: clamp(1rem, 1.42vw, 1.23rem); line-height: 1.45 }
+.copy .row { margin: 22px 0 0 }
+.copy b { font-size: 1.3rem }
+.controls { position: absolute; bottom: 5%; left: 6%; gap: 10px }
+.controls button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #ffffffa8 }
+.controls button:hover { background: white }
+.controls svg { width: 18px }
+.dots { gap: 5px }
+.dots button, .dots button:hover, #pause { background: transparent }
+.dots button { width: 20px }
+.dots button:before { content: ""; border-radius: 9px; width: 8px; height: 8px; background: #56311d60 }
+.dots button[aria-pressed=true]:before { width: 16px; background: var(--ink) }
+
+/* Главная */
+.section-title { margin: 40px 0 22px; justify-content: space-between }
+.section-title h1, .card h2 { margin: 0 }
+.section-title a { font-weight: 600 }
+.cards { display: grid; gap: 22px; grid-template-columns: repeat(4, 1fr) }
+.card { color: inherit }
+.card:hover { color: var(--accent); text-decoration: none }
+.photo { background: var(--panel); border-radius: 20px; display: grid; place-items: center; overflow: hidden; grid-template: minmax(0, 1fr) / minmax(0, 1fr) }
+.card .photo { aspect-ratio: 1.19; margin-bottom: 15px }
+.card:nth-child(2) .photo { background: #edece5 }
+.card:nth-child(3) .photo { background: #f5e5d7 }
+.card:nth-child(4) .photo { background: #eeeae6 }
+.photo img { object-fit: contain; mix-blend-mode: multiply; height: 80%; width: 80%; min-height: 0; transition: transform .3s }
+.card img { width: 68% }
+.card:hover img { transform: scale(1.05) }
+.card > div:last-child { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 5px; margin-top: 5px }
+.card h2 { font-size: 1.4rem }
+.card b { font-size: 1.1rem }
+.story { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; border-top: 1px solid var(--line); padding-top: 42px; margin-top: 60px }
+.story p, .reading { font-size: 1.1rem }
+.reading { max-width: 880px; margin: auto }
+
+/* Магазин и список покупок */
+table { width: 100%; border-collapse: collapse; text-align: left }
+td, th { padding: 16px 20px; border-bottom: 1px solid var(--line) }
+th { background: var(--panel); color: #634b3e }
+th:first-child { border-radius: 12px 0 0 12px }
+th:last-child { border-radius: 0 12px 12px 0 }
+.catalog td:first-child { width: 34% }
+.catalog td:last-child, .catalog th:last-child { text-align: right; white-space: nowrap }
+.catalog td:last-child a { display: block; font-size: .9rem; margin-top: 4px }
+.catalog tbody tr:hover { background: #f9f0e7 }
+.item { color: inherit; font-size: 1.13rem; font-weight: 650 }
+.item:hover { color: var(--accent) }
+.item img { width: 94px; height: 94px; object-fit: contain; mix-blend-mode: multiply }
+.product { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 6% }
+.product .photo { aspect-ratio: 1 }
+.product .row b { font-size: 1.7rem }
+.product .row span { color: #117350 }
+dl div, .line { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); gap: 18px }
+dt { color: #705b50 }
+dd { margin: 0; text-align: right }
+.line b { margin-left: auto; white-space: nowrap }
+.delete { color: #a52d38; padding: 10px }
+
+/* Вход, регистрация и обратная связь */
+.formbox { max-width: 445px; margin: 20px auto }
+.wide { max-width: 650px }
+label { font-weight: 550; display: block; margin: 16px 0 6px }
+input, textarea { display: block; width: 100%; margin-top: 6px; font-weight: 400; resize: vertical; padding: 12px 15px; border: 1px solid #d7c3af; border-radius: 12px; background: white }
+.formbox .btn { width: 100%; margin: 18px 0 }
+[role=status], [role=alert] { padding: 14px; border-radius: 12px; color: #134c41; background: #e4f8ef }
+[role=alert] { color: #922834; background: #ffebed }
+
+/* Планшеты и телефоны */
+@media (max-width: 1050px) {
+  .top { flex-wrap: wrap; gap: 14px }
+  nav { order: 3; width: 100%; justify-content: space-between }
+  .cards { gap: 18px }
+  .card > div:last-child { flex-direction: column; align-items: start }
+  td, th { padding: 14px 10px }
+  .item { gap: 10px }
+  .item img { width: 68px; height: 68px }
+}
+@media (max-width: 830px) {
+  .cards { grid-template-columns: repeat(2, 1fr) }
+  .bottom { grid-template-columns: 1fr 1fr }
+  .copy .row { gap: 14px; margin-top: 12px }
+  .copy b { font-size: 1.1rem }
+  .copy .btn { padding: 10px 18px }
+}
+@media (max-width: 700px) {
+  .wrap { width: 92% }
+  header { margin-bottom: 18px }
+  .brand { font-size: 1.12rem; max-width: 136px }
+  .brand img { width: 32px }
+  .account { gap: 5px }
+  .outline { padding: 7px 12px; max-width: 104px; font-size: .92rem }
+  nav { font-size: .9rem; flex-wrap: wrap; gap: 12px 16px; justify-content: center }
+  .hero { border-radius: 18px }
+  .slide { display: block; min-height: 0; aspect-ratio: auto; padding-bottom: 55% }
+  .banner { top: auto; bottom: 0; height: 55vw; object-position: right center; mask-image: linear-gradient(transparent, black 16%) }
+  .copy { width: 100%; padding: 23px 6% 0 }
+  .copy h2 { font-size: clamp(2.1rem, 10vw, 3.55rem) }
+  .copy p { min-height: 4.5em; margin: 0 }
+  .controls { bottom: 12px; left: 4%; gap: 4px; background: #ffffffaf; border-radius: 30px; padding: 2px }
+  .dots button { width: 16px }
+  .card h2 { font-size: 1.15rem }
+  .card b { font-size: 1rem }
+  .card .photo { aspect-ratio: 1; margin-bottom: 10px; border-radius: 15px }
+  .section-title { margin: 29px 0 17px }
+  .section-title a { font-size: .93rem }
+  h1, .story h2 { font-size: 1.7rem }
+  .story, .product, .bottom { grid-template-columns: 1fr; gap: 18px }
+  .story { padding-top: 26px; margin-top: 34px }
+  .story h2 { margin: 0 }
+  .story p, .reading, .item { font-size: 1rem }
+  .reading td, .reading th { padding: 10px 4px; font-size: .9rem }
+  .product .photo { aspect-ratio: 1.25 }
+  .product .btn { width: 100% }
+  .catalog thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .catalog, .catalog tbody, .catalog td { display: block }
+  .catalog tr { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 18px 0; border-top: 1px solid var(--line) }
+  .catalog td, .catalog td:first-child { padding: 0; width: auto; border: 0 }
+  .catalog td:nth-child(2) { grid-row: 2; grid-column: 1/-1; font-size: .95rem }
+  .item img { width: 54px; height: 60px }
+  .line { display: grid; grid-template-columns: 1fr auto; gap: 4px }
+  .line .item { grid-row: span 2 }
+  .line form { text-align: right }
+  .delete { padding: 5px 0 }
+  footer { margin-top: 42px; padding: 26px 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important }
+}
